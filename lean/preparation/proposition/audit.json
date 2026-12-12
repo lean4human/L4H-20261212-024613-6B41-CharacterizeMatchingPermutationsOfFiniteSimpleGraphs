@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean parameter zero is source length one. Its unique permutation is included and no empty permutation is quantified.",
+      "clause": "positive-length-permutations",
+      "conclusion": "The criterion must classify every permutation at every positive length, including inputs that it ultimately rejects.",
+      "definitions": "Adding one to a finite ordinal value sends each zero-based value to the corresponding one-based index in the source.",
+      "dependencies": "Mathlib supplies the finite index type and its permutations. The one-based shift uses ordinary natural number addition.",
+      "hypotheses": "The paper requires a positive integer length and a permutation of the first positive integers up to that length.",
+      "nonvacuity": "At each positive length the identity permutation exists as an input, and the one-edge graph witnesses one accepted input.",
+      "quantifiers": "The universal quantifier covers every natural parameter and every permutation of the finite ordinal of its successor size.",
+      "scope_and_credit": "This is the index domain of the characterization in the original Problem Two as quoted on page four of the author manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set represents the unique zero-edge matching. The single-edge case counts each graph edge once and excludes both loops and duplicate orientations.",
+      "clause": "finite-simple-graphs-and-matching-counts",
+      "conclusion": "Finite cardinality counts each unordered matching once. Relabeling a finite graph gives a bijection on the matchings of each size.",
+      "definitions": "An undirected edge is represented by its lower endpoint followed by its higher endpoint. Distinct chosen edges must have all cross-endpoint inequalities.",
+      "dependencies": "The definition uses Mathlib simple graphs, finite sets and finite cardinality to count matchings on the finite vertex type.",
+      "hypotheses": "An ordered endpoint pair is allowed exactly when its entries are strictly ordered and adjacent. The set contains exactly the requested number of pairs.",
+      "nonvacuity": "A graph with an edge supplies a valid singleton matching. A graph of isolated vertices has zero positive-size counts.",
+      "quantifiers": "For each natural vertex-set size, simple graph and matching size, the target counts all finite edge sets satisfying its matching conditions.",
+      "scope_and_credit": "Page four of the Ball and coauthors author manuscript supplies the matching-sequence definition used when restating Problem Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with no edges fails the positive count. At source length one, an edge must exist and no two disjoint edges may exist.",
+      "clause": "exact-maximum-matching-size",
+      "conclusion": "A larger matching would contain a submatching of the next size, so the two count conditions are equivalent to the prescribed maximum.",
+      "definitions": "Maximum matching size is the largest cardinality of an edge set with pairwise disjoint endpoints in that finite graph.",
+      "dependencies": "The equivalence uses the fact that subsets of matchings are matchings and the cardinality count is on a finite type.",
+      "hypotheses": "The target requires a matching at the source length and zero matchings of the next size in the same graph.",
+      "nonvacuity": "The disjoint union of as many single edges as the positive source length has exactly the prescribed maximum matching size.",
+      "quantifiers": "A witnessing vertex-set size and simple graph are chosen separately for each input permutation that is realized.",
+      "scope_and_credit": "The graph class on page four is indexed by the exact maximum matching size. The larger-size hypotheses of the later bounds serve other results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one position the self-comparison is reflexive. Equal counts at different positions allow either order as in Equation One.",
+      "clause": "weak-nondecreasing-order",
+      "conclusion": "The all-pairs weak inequalities imply the adjacent chain, and the chain implies the all-pairs comparisons by transitivity.",
+      "definitions": "Each position first maps through the permutation and then shifts by one to give the positive matching size whose count is compared.",
+      "dependencies": "This uses the linear order of the finite index type and reflexivity and transitivity of the order on natural counts.",
+      "hypotheses": "The input is a permutation of exactly the positive sizes up to the maximum matching size of the witness graph.",
+      "nonvacuity": "In a graph of three disjoint edges the counts at sizes one and two are both three, and the size-three count is one. Both tied orders are admitted.",
+      "quantifiers": "All pairs of positions in the input permutation are compared in their increasing position order, for the same witnessing graph.",
+      "scope_and_credit": "Equation One on page two gives the weak ordering, and page four applies it to the matching sequence in the original characterization problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no imposed complexity bound or fixed form of criterion. The positive length one case is included in the equivalence.",
+      "clause": "uniform-computable-criterion",
+      "conclusion": "The forward implication turns acceptance into a graph witness. The reverse implication requires acceptance of each graph-realizable input.",
+      "definitions": "The classifier takes the list of one-based permutation values in position order and returns a Boolean. Computability is a separate conjunct.",
+      "dependencies": "Mathlib computability on lists and Booleans expresses the effective interpretation of the requested explicit criterion. The realization predicate is defined in the target.",
+      "hypotheses": "The equivalence is required only on valid permutation lists of positive length. The target leaves other inputs unrestricted apart from total computability.",
+      "nonvacuity": "The one-edge graph forces an accepted input. The exclusion of the decreasing permutation at length four forces a rejected input by Lemma Three dot One.",
+      "quantifiers": "The classifier is chosen once, before quantifying over all positive lengths and permutations. The graph witnesses are inside that universal quantifier.",
+      "scope_and_credit": "The original authors ask for a characterization without specifying a formal output type. The frozen statement interprets an explicit criterion as a uniform effective test. Ball and coauthors repeat the characterization and separately ask about growth.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83f8034e0885436ec528abd5cd3f1ada26a478f2624ff4cc82d4a91d1d32acff",
+  "repository": "lean4human/L4H-20261212-024613-6B41-CharacterizeMatchingPermutationsOfFiniteSimpleGraphs",
+  "reviewer_operation": "site-review-9zd1USImUuQ9NsXUHaukL2q9mOb5_is9-HJfYpirVTs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete characterization clause of Alavi, Malde, Schwenk and Erdős Problem Two is quoted in Problem One dot Six of the Ball and coauthors manuscript. The source pages on weak ordering and matching sequences establish the definitions. The audit covers the positive length, all permutations, all finite simple graphs, the exact maximum size, the order with ties and both directions of the criterion. The frozen manuscript expressly interprets the requested explicit criterion as a single computable Boolean test. Theorem One dot Seven and Lemma Three dot One answer the universal realizability subquestion in the negative. The growth-rate clause in Problem Four dot Seven is a separate question by Ball and coauthors. Page seventeen supplies the bibliography for the original Problem Two.",
+  "source_digest": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e",
+  "target_id": "proposition"
+}

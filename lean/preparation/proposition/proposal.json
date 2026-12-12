@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and let $\\pi$ be any permutation of $[n]=\\{1,\\dots,n\\}$.",
+      "id": "positive-length-permutations",
+      "lean_fragment": "∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and unweighted. A matching is a set of edges with pairwise disjoint endpoints. Write $m_k(G)$ for the number of matchings of exactly $k$ edges",
+      "id": "finite-simple-graphs-and-matching-counts",
+      "lean_fragment": "let matchingCount : (v : ℕ) → SimpleGraph (Fin v) → ℕ → ℕ :=\n    fun v G k =>\n      Nat.card { M : Finset (Fin v × Fin v) //\n        M.card = k ∧\n        (∀ e ∈ M, e.1 < e.2 ∧ G.Adj e.1 e.2) ∧\n        (∀ e ∈ M, ∀ f ∈ M, e ≠ f →\n          e.1 ≠ f.1 ∧ e.1 ≠ f.2 ∧ e.2 ≠ f.1 ∧ e.2 ≠ f.2) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which there is a graph $G$ with $\\nu(G)=n$ and",
+      "id": "exact-maximum-matching-size",
+      "lean_fragment": "∃ (v : ℕ) (G : SimpleGraph (Fin v)),\n            0 < matchingCount v G (n + 1) ∧\n            matchingCount v G (n + 2) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nm_{\\pi(1)}(G)\\le m_{\\pi(2)}(G)\\le\\cdots\\le m_{\\pi(n)}(G).\n$$\nEqual matching counts may appear in either order.",
+      "id": "weak-nondecreasing-order",
+      "lean_fragment": "∀ i j : Fin (n + 1), i ≤ j →\n              matchingCount v G ((π i).val + 1) ≤ matchingCount v G ((π j).val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit criterion on the one-line permutation $(\\pi(1),\\dots,\\pi(n))$ and prove that the criterion is both necessary and sufficient. The Lean goal asks for a uniform computable Boolean criterion and verifies its equivalence to graph realizability for every positive length.",
+      "id": "uniform-computable-criterion",
+      "lean_fragment": "∃ classify : List ℕ → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),\n        classify (List.ofFn (fun i => (π i).val + 1)) = true ↔\n          ∃ (v : ℕ) (G : SimpleGraph (Fin v)),\n            0 < matchingCount v G (n + 1) ∧\n            matchingCount v G (n + 2) = 0 ∧\n            ∀ i j : Fin (n + 1), i ≤ j →\n              matchingCount v G ((π i).val + 1) ≤ matchingCount v G ((π j).val + 1)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one computable Boolean criterion for finite simple unweighted graphs at all positive matching sizes. It requires both that any accepted ordering be realized by a graph and that every realized ordering be accepted. It allows either ordering of equal counts.",
+      "credit": "Yousef Alavi, Paresh Malde, Allen Schwenk and Paul Erdős posed the characterization in Problem Two of their 1987 paper, as quoted by Taylor Ball, David Galvin, Catherine Hyry and Kyle Weingartner. The latter authors disproved universal realizability of unimodal permutations and restated the full characterization as open in their author manuscript.",
+      "motivation": "The number of matchings of each size gives a sequence associated with a graph. Strong unimodality restricts its orderings, and the endpoint disjointness of matching edges imposes further restrictions. The problem asks which of the remaining orderings can actually occur.",
+      "statement": "Characterize, uniformly for all $n\\ge 1$, the permutations $\\pi$ for which there is a graph $G$ with $\\nu(G)=n$ and\n$$\nm_{\\pi(1)}(G)\\le m_{\\pi(2)}(G)\\le\\cdots\\le m_{\\pi(n)}(G).\n$$\nEqual matching counts may appear in either order. Give an explicit criterion on the one-line permutation $(\\pi(1),\\dots,\\pi(n))$ and prove that the criterion is both necessary and sufficient. The Lean goal asks for a uniform computable Boolean criterion and verifies its equivalence to graph realizability for every positive length.\n\nEvery realizable permutation is unimodal in the sense of Equation Four of Ball and coauthors. For $p=\\pi(n)$, the inverse positions increase on $\\{1,\\dots,p\\}$ and decrease on $\\{p,\\dots,n\\}$. The source also asks whether all $2^{n-1}$ such permutations are realizable. Ball and coauthors answer that part in the negative. In particular, for $n\\ge 4$, the decreasing permutation $(n,n-1,\\dots,1)$ is excluded by $m_2(G)>m_1(G)$. The full characterization is posed again in Problem Four dot Seven.",
+      "title": "Which permutations are realized by matchings of finite simple graphs?"
+    },
+    "zh": {
+      "contribution": "冻结目标要求用一个统一的可计算布尔判据覆盖所有正的最大匹配大小。判据需要同时保证通过的排列均可由无权有限简单图实现，并接受该类图实现的每个排列。匹配数相等时允许任一顺序。",
+      "credit": "阿拉维、马尔德、施文克和埃尔德什在一九八七年论文第二问提出完整刻画，鲍尔、加尔文、海里和魏因加特纳在作者稿中转引该题，否定了所有单峰排列均可实现的子问，并再次提出完整刻画。",
+      "motivation": "按边数统计匹配可得到图的匹配序列。单峰性约束匹配计数的排序，匹配边的端点互不相交还会带来额外限制。原题要求判定哪些排序确实可以出现。",
+      "statement": "对所有 $n\\ge 1$，统一刻画可由图 $G$ 实现的排列 $\\pi$。实现条件为 $\\nu(G)=n$，且\n$$\nm_{\\pi(1)}(G)\\le m_{\\pi(2)}(G)\\le\\cdots\\le m_{\\pi(n)}(G).\n$$\n匹配数相等的下标可以按任一顺序出现。请给出仅以排列的一行表示 $(\\pi(1),\\dots,\\pi(n))$ 为输入的明确判据，并证明它的充分性和必要性。Lean 目标要求一个统一的可计算布尔判据，并对每个正长度检验它与图可实现性的等价关系。\n\n每个可实现的排列都满足 Ball 等人式四所定义的单峰性。令 $p=\\pi(n)$，逆排列给出的位置在 $\\{1,\\dots,p\\}$ 上递增、在 $\\{p,\\dots,n\\}$ 上递减。原题还问这 $2^{n-1}$ 个排列是否全部可实现。Ball 等人已给出否定答案。具体来说，当 $n\\ge 4$ 时，由 $m_2(G)>m_1(G)$ 可排除递减排列 $(n,n-1,\\dots,1)$。完整刻画在第四节第七问中再次提出。",
+      "title": "刻画无权有限简单图的匹配排列"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024613-6B41-CharacterizeMatchingPermutationsOfFiniteSimpleGraphs",
+  "review_scope": {
+    "boundary_cases": "At length one the comparisons include only a reflexive pair. Zero-edge counts are excluded from the sorted sequence. Equality can occur for distinct indices and the weak comparison admits either order. A zero-vertex graph cannot meet the positive matching-size requirement.",
+    "correspondence": {
+      "conclusion": "Give a single effective criterion on the one-line permutation. Acceptance must hold precisely when a graph of the prescribed maximum matching size realizes the given weak ordering.",
+      "correspondence": "The target labels any finite vertex set by a finite ordinal, counts matching edge sets through ordered endpoint representatives, enforces the exact maximum by two consecutive counts, and tests all ordered pairs of positions. The existential computable Boolean function expresses the explicit criterion required by the frozen statement.",
+      "definitions": "A graph is finite, simple and unweighted. A matching is an unordered set of edges whose endpoints are pairwise disjoint. The matching sequence counts such sets at every positive size up to the maximum matching size. A matching permutation orders these counts nondecreasingly.",
+      "hypotheses": "The length is a positive integer and the input is any permutation of the indices from one through that length. Each realizing graph has maximum matching size exactly equal to the length. Equal counts are allowed.",
+      "reviewer": "site-review-9zd1USImUuQ9NsXUHaukL2q9mOb5_is9-HJfYpirVTs",
+      "scope": "The target covers the characterization clause in the original Problem Two and its restatement. The published negative answer to universal unimodal realizability is background. The later growth-rate question is a separate clause by Ball and coauthors.",
+      "source_statement": "Alavi, Malde, Schwenk and Erdős ask for the permutations realized by the edge independence sequence. The quotation is Problem One dot Six on page four of the Ball and coauthors author manuscript. The characterization appears again as the first clause of Problem Four dot Seven on page seventeen."
+    },
+    "dependencies": "The target imports Mathlib for finite ordinals, permutations, simple graphs, finite sets, finite cardinality and computability. It defines the graph counting predicate inline. The published unimodality and counting bounds supply context for the question.",
+    "domains": "A natural number plus one represents every positive length. The input list contains the one-based values of a permutation of the corresponding finite ordinal. The graph ranges over every natural vertex-set size and every simple graph on its finite ordinal.",
+    "nonvacuity": "A single edge realizes the length-one permutation. Three disjoint edges give equal counts for matchings of one and two edges, so ties are material. At lengths at least four the decreasing permutation is excluded by the strict inequality of Lemma Three dot One.",
+    "preparer": "site-publication-ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
+    "reviewer": "site-review-9zd1USImUuQ9NsXUHaukL2q9mOb5_is9-HJfYpirVTs",
+    "source_sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e",
+    "target_digest": "8fc50f95348d08dd07771491ebaad0b7488a4a9031941d47920347a22c2c0a21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yousef Alavi",
+      "Paresh J. Malde",
+      "Allen J. Schwenk",
+      "Paul Erdős"
+    ],
+    "locator": "Problem Two of Alavi, Malde, Schwenk and Erdős. Restated in Ball and coauthors, Problem One dot Six on page four of the author manuscript. The characterization is repeated in Problem Four dot Seven on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Alavi, Malde, Schwenk and Erdős posed the characterization. Ball, Galvin, Hyry and Weingartner settled the universal realizability part in the negative and proved further necessary inequalities and a counting bound. Their author manuscript retains the characterization as open.",
+    "revision": "ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
+    "sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e"
+  },
+  "source_digest": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e",
+  "sources": {
+    "README.md": {
+      "sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let matchingCount : (v : ℕ) → SimpleGraph (Fin v) → ℕ → ℕ :=\n    fun v G k =>\n      Nat.card { M : Finset (Fin v × Fin v) //\n        M.card = k ∧\n        (∀ e ∈ M, e.1 < e.2 ∧ G.Adj e.1 e.2) ∧\n        (∀ e ∈ M, ∀ f ∈ M, e ≠ f →\n          e.1 ≠ f.1 ∧ e.1 ≠ f.2 ∧ e.2 ≠ f.1 ∧ e.2 ≠ f.2) }\n  ∃ classify : List ℕ → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),\n        classify (List.ofFn (fun i => (π i).val + 1)) = true ↔\n          ∃ (v : ℕ) (G : SimpleGraph (Fin v)),\n            0 < matchingCount v G (n + 1) ∧\n            matchingCount v G (n + 2) = 0 ∧\n            ∀ i j : Fin (n + 1), i ≤ j →\n              matchingCount v G ((π i).val + 1) ≤ matchingCount v G ((π j).val + 1)\n",
+    "state": "preparing",
+    "target_digest": "8fc50f95348d08dd07771491ebaad0b7488a4a9031941d47920347a22c2c0a21"
+  },
+  "target_id": "proposition"
+}

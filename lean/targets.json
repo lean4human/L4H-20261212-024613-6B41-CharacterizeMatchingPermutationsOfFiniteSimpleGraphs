@@ -24,6 +24,30 @@
           "value": "确切判据将确定无权有限简单图可以实现哪些匹配计数的排序，并说明边的端点互不相交这一条件带来的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "At length one the comparisons include only a reflexive pair. Zero-edge counts are excluded from the sorted sequence. Equality can occur for distinct indices and the weak comparison admits either order. A zero-vertex graph cannot meet the positive matching-size requirement.",
+        "correspondence": {
+          "conclusion": "Give a single effective criterion on the one-line permutation. Acceptance must hold precisely when a graph of the prescribed maximum matching size realizes the given weak ordering.",
+          "correspondence": "The target labels any finite vertex set by a finite ordinal, counts matching edge sets through ordered endpoint representatives, enforces the exact maximum by two consecutive counts, and tests all ordered pairs of positions. The existential computable Boolean function expresses the explicit criterion required by the frozen statement.",
+          "definitions": "A graph is finite, simple and unweighted. A matching is an unordered set of edges whose endpoints are pairwise disjoint. The matching sequence counts such sets at every positive size up to the maximum matching size. A matching permutation orders these counts nondecreasingly.",
+          "hypotheses": "The length is a positive integer and the input is any permutation of the indices from one through that length. Each realizing graph has maximum matching size exactly equal to the length. Equal counts are allowed.",
+          "reviewer": "site-review-9zd1USImUuQ9NsXUHaukL2q9mOb5_is9-HJfYpirVTs",
+          "scope": "The target covers the characterization clause in the original Problem Two and its restatement. The published negative answer to universal unimodal realizability is background. The later growth-rate question is a separate clause by Ball and coauthors.",
+          "source_statement": "Alavi, Malde, Schwenk and Erdős ask for the permutations realized by the edge independence sequence. The quotation is Problem One dot Six on page four of the Ball and coauthors author manuscript. The characterization appears again as the first clause of Problem Four dot Seven on page seventeen."
+        },
+        "dependencies": "The target imports Mathlib for finite ordinals, permutations, simple graphs, finite sets, finite cardinality and computability. It defines the graph counting predicate inline. The published unimodality and counting bounds supply context for the question.",
+        "domains": "A natural number plus one represents every positive length. The input list contains the one-based values of a permutation of the corresponding finite ordinal. The graph ranges over every natural vertex-set size and every simple graph on its finite ordinal.",
+        "evidence": {
+          "audit_sha256": "05ba952a726e624c303544a94373f2f6e2845f2b20fcd0c7dfc73c1c5e7f5dd2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83f8034e0885436ec528abd5cd3f1ada26a478f2624ff4cc82d4a91d1d32acff"
+        },
+        "nonvacuity": "A single edge realizes the length-one permutation. Three disjoint edges give equal counts for matchings of one and two edges, so ties are material. At lengths at least four the decreasing permutation is excluded by the strict inequality of Lemma Three dot One.",
+        "preparer": "site-publication-ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
+        "reviewer": "site-review-9zd1USImUuQ9NsXUHaukL2q9mOb5_is9-HJfYpirVTs",
+        "source_sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e",
+        "target_digest": "8fc50f95348d08dd07771491ebaad0b7488a4a9031941d47920347a22c2c0a21"
+      },
       "source": {
         "authors": [
           "Yousef Alavi",
@@ -37,7 +61,7 @@
         "revision": "ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
         "sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fc50f95348d08dd07771491ebaad0b7488a4a9031941d47920347a22c2c0a21"
     }
   }

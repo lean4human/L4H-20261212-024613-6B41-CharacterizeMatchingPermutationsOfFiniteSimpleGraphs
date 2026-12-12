@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024613-6B41-CharacterizeMatchingPermutationsOfFiniteSimpleGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize, uniformly for all $n\\ge 1$, the permutations $\\pi$ for which there is a graph $G$ with $\\nu(G)=n$ and\n$$\nm_{\\pi(1)}(G)\\le m_{\\pi(2)}(G)\\le\\cdots\\le m_{\\pi(n)}(G).\n$$\nEqual matching counts may appear in either order. Give an explicit criterion on the one-line permutation $(\\pi(1),\\dots,\\pi(n))$ and prove that the criterion is both necessary and sufficient. The Lean goal asks for a uniform computable Boolean criterion and verifies its equivalence to graph realizability for every positive length.\n\nEvery realizable permutation is unimodal in the sense of Equation Four of Ball and coauthors. For $p=\\pi(n)$, the inverse positions increase on $\\{1,\\dots,p\\}$ and decrease on $\\{p,\\dots,n\\}$. The source also asks whether all $2^{n-1}$ such permutations are realizable. Ball and coauthors answer that part in the negative. In particular, for $n\\ge 4$, the decreasing permutation $(n,n-1,\\dots,1)$ is excluded by $m_2(G)>m_1(G)$. The full characterization is posed again in Problem Four dot Seven.",
+          "title": "Which permutations are realized by matchings of finite simple graphs?",
+          "value": "An exact criterion would determine which orderings of matching counts can be realized by a finite simple graph and explain the restrictions imposed by disjointness of edges."
+        },
+        "zh": {
+          "statement": "对所有 $n\\ge 1$，统一刻画可由图 $G$ 实现的排列 $\\pi$。实现条件为 $\\nu(G)=n$，且\n$$\nm_{\\pi(1)}(G)\\le m_{\\pi(2)}(G)\\le\\cdots\\le m_{\\pi(n)}(G).\n$$\n匹配数相等的下标可以按任一顺序出现。请给出仅以排列的一行表示 $(\\pi(1),\\dots,\\pi(n))$ 为输入的明确判据，并证明它的充分性和必要性。Lean 目标要求一个统一的可计算布尔判据，并对每个正长度检验它与图可实现性的等价关系。\n\n每个可实现的排列都满足 Ball 等人式四所定义的单峰性。令 $p=\\pi(n)$，逆排列给出的位置在 $\\{1,\\dots,p\\}$ 上递增、在 $\\{p,\\dots,n\\}$ 上递减。原题还问这 $2^{n-1}$ 个排列是否全部可实现。Ball 等人已给出否定答案。具体来说，当 $n\\ge 4$ 时，由 $m_2(G)>m_1(G)$ 可排除递减排列 $(n,n-1,\\dots,1)$。完整刻画在第四节第七问中再次提出。",
+          "title": "刻画无权有限简单图的匹配排列",
+          "value": "确切判据将确定无权有限简单图可以实现哪些匹配计数的排序，并说明边的端点互不相交这一条件带来的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yousef Alavi",
+          "Paresh J. Malde",
+          "Allen J. Schwenk",
+          "Paul Erdős"
+        ],
+        "locator": "Problem Two of Alavi, Malde, Schwenk and Erdős. Restated in Ball and coauthors, Problem One dot Six on page four of the author manuscript. The characterization is repeated in Problem Four dot Seven on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Alavi, Malde, Schwenk and Erdős posed the characterization. Ball, Galvin, Hyry and Weingartner settled the universal realizability part in the negative and proved further necessary inequalities and a counting bound. Their author manuscript retains the characterization as open.",
+        "revision": "ad096c7d7bbf5fdc2bf57fc3d8025624a39fd5da",
+        "sha256": "e3e391e6cb5470ef9278755643941dda8308093befecf093e23d1eb96145ec0e"
+      },
+      "state": "preparing",
+      "target_digest": "8fc50f95348d08dd07771491ebaad0b7488a4a9031941d47920347a22c2c0a21"
+    }
+  }
 }
